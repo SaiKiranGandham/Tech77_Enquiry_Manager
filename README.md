@@ -114,9 +114,7 @@ PORT=5000
 python app.py
 ```
 
-Open in your browser:
-- **Public Enquiry Form:** `http://127.0.0.1:5000/`
-- **Owner Console:** `http://127.0.0.1:5000/owner`
+Live Demo: https://tech77-enquiry-manager.onrender.com/
 
 ---
 

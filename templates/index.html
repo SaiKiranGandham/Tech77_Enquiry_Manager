@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Kāya — Interior Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="Atelier Kāya Home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Atelier Kāya</span>
+          <span class="brand-sub">Interior Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services" class="nav-link nav-link-hide-sm">Services</a>
+        <a href="#enquire" class="nav-link nav-link-hide-sm">Enquire</a>
+        <a href="{{ url_for('owner') }}" class="btn btn-secondary btn-sm">Owner Console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Bespoke Interior Architecture</span>
+          <h1 class="hero-title">
+            Spaces shaped for <em>quiet</em>, lasting living.
+          </h1>
+          <p class="hero-copy">
+            From full residences to intimate studio transformations, we craft warm,
+            functional interiors tailored to how you actually live and work.
+            Share your brief and our design lead will respond within one business day.
+          </p>
+
+          <div class="hero-highlights" aria-label="Studio highlights">
+            <div>
+              <div class="highlight-value">85+</div>
+              <div class="highlight-label">Projects delivered</div>
+            </div>
+            <div>
+              <div class="highlight-value">24h</div>
+              <div class="highlight-label">Avg. response time</div>
+            </div>
+            <div>
+              <div class="highlight-value">4.9</div>
+              <div class="highlight-label">Client rating</div>
+            </div>
+          </div>
+
+          <div id="services">
+            <p class="service-chips-heading">Select a service to begin</p>
+            <div class="service-grid">
+              <button type="button" class="service-card" data-service="Full Home Interiors">
+                <span class="service-card-title">Full Home Interiors</span>
+                <span class="service-card-desc">Turnkey design for apartments &amp; villas.</span>
+              </button>
+              <button type="button" class="service-card" data-service="Kitchen & Wardrobes">
+                <span class="service-card-title">Kitchen &amp; Wardrobes</span>
+                <span class="service-card-desc">Modular joinery &amp; storage systems.</span>
+              </button>
+              <button type="button" class="service-card" data-service="Living & Dining Design">
+                <span class="service-card-title">Living &amp; Dining Design</span>
+                <span class="service-card-desc">Furniture, lighting &amp; material curation.</span>
+              </button>
+              <button type="button" class="service-card" data-service="Office & Studio Design">
+                <span class="service-card-title">Office &amp; Studio Design</span>
+                <span class="service-card-desc">Calm, acoustic commercial workspaces.</span>
+              </button>
+              <button type="button" class="service-card" data-service="Space Consultation">
+                <span class="service-card-title">Space Consultation</span>
+                <span class="service-card-desc">On-site layout, colour &amp; light guidance.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="enquire" class="form-card">
+          <div class="form-card-header">
+            <h2 class="form-card-title">Start an Enquiry</h2>
+            <p class="form-card-subtitle">
+              Every enquiry is saved directly to our studio workspace.
+            </p>
+          </div>
+
+          <div id="formAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+          <form id="enquiryForm" novalidate>
+            <div class="form-grid">
+              <div class="field" data-field="name">
+                <label class="field-label" for="name">
+                  <span>Full Name <span class="field-req">*</span></span>
+                </label>
+                <input
+                  class="input"
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="e.g. Ananya Reddy"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+                <span class="field-error" id="error-name"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field" data-field="phone">
+                  <label class="field-label" for="phone">
+                    <span>Phone Number <span class="field-req">*</span></span>
+                  </label>
+                  <input
+                    class="input"
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+91 98480 23145"
+                    autocomplete="tel"
+                    maxlength="20"
+                    required
+                  />
+                  <span class="field-error" id="error-phone"></span>
+                </div>
+
+                <div class="field" data-field="email">
+                  <label class="field-label" for="email">
+                    <span>Email Address <span class="field-req">*</span></span>
+                  </label>
+                  <input
+                    class="input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    maxlength="150"
+                    required
+                  />
+                  <span class="field-error" id="error-email"></span>
+                </div>
+              </div>
+
+              <div class="field" data-field="service">
+                <label class="field-label" for="service">
+                  <span>Service Needed <span class="field-req">*</span></span>
+                </label>
+                <select class="select" id="service" name="service" required>
+                  <option value="">Choose a service…</option>
+                  {% for svc in services %}
+                    <option value="{{ svc }}">{{ svc }}</option>
+                  {% endfor %}
+                </select>
+                <span class="field-error" id="error-service"></span>
+              </div>
+
+              <div class="field" data-field="message">
+                <label class="field-label" for="message">
+                  <span>Project Details <span class="field-req">*</span></span>
+                  <span class="char-count" id="charCount">0 / 2000</span>
+                </label>
+                <textarea
+                  class="textarea"
+                  id="message"
+                  name="message"
+                  placeholder="Share your space size, location, preferred style, or timeline…"
+                  maxlength="2000"
+                  required
+                ></textarea>
+                <span class="field-error" id="error-message"></span>
+              </div>
+
+              <button type="submit" id="submitBtn" class="btn btn-accent btn-lg btn-block">
+                Send Enquiry
+              </button>
+            </div>
+          </form>
+
+          <p class="form-footnote">
+            We respect your privacy and only use these details to follow up on your project.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Atelier Kāya Interior Design Studio</span>
+      <span>Built for Tech Team Intern Assessment &middot; Candidate ID 2880287</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/enquiry.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Console — Atelier Kāya Enquiry Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="Atelier Kāya Home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Atelier Kāya</span>
+          <span class="brand-sub">Owner Console</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Owner navigation">
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">+ Public Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Enquiries</h1>
+          <p class="page-subtitle">Newest first &middot; Track leads, update statuses, and follow up quickly.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <section class="kpi-grid" aria-label="Enquiry summary">
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="dot dot-all"></span> Total Enquiries</div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="dot dot-new"></span> New</div>
+          <div class="kpi-value" id="kpiNew">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="dot dot-contacted"></span> Contacted</div>
+          <div class="kpi-value" id="kpiContacted">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="dot dot-closed"></span> Closed</div>
+          <div class="kpi-value" id="kpiClosed">—</div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <section class="toolbar" aria-label="Search and filter enquiries">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <label for="searchInput" class="sr-only">Search by name or phone</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by name or phone…"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter by status">
+          <button type="button" class="filter-pill is-active" data-status="All" role="tab" aria-selected="true">All</button>
+          {% for st in statuses %}
+            <button type="button" class="filter-pill" data-status="{{ st }}" role="tab" aria-selected="false">{{ st }}</button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Enquiries List Panel -->
+      <section class="panel" aria-live="polite">
+        <div id="stateBox" class="state-box">
+          <h2 class="state-title">Loading enquiries…</h2>
+          <p class="state-copy">Fetching the latest client briefs from the studio database.</p>
+        </div>
+
+        <!-- Desktop Table View -->
+        <div class="table-wrap" id="tableWrap" hidden>
+          <table class="enquiry-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Service</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Received</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card View -->
+        <div class="cards-list" id="cardsList" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Enquiry Details Modal -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailsModalTitle">Enquiry Details</h2>
+        <button type="button" class="modal-close" data-close-modal="detailsModal" aria-label="Close details">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="detail-label">Client</span>
+            <span class="detail-value" id="detailName"></span>
+          </div>
+          <div class="form-row-2">
+            <div class="detail-row">
+              <span class="detail-label">Phone</span>
+              <a class="detail-value contact-link" id="detailPhone" href="#"></a>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Email</span>
+              <a class="detail-value contact-link" id="detailEmail" href="#"></a>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="detail-row">
+              <span class="detail-label">Service</span>
+              <span class="detail-value" id="detailService"></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Received</span>
+              <span class="detail-value" id="detailDate"></span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Message</span>
+            <div class="detail-value detail-message" id="detailMessage"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="detailsModal">Close</button>
+        <a id="detailCallBtn" href="#" class="btn btn-primary btn-sm">Call Client</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="deleteModalTitle">Delete Enquiry?</h2>
+        <button type="button" class="modal-close" data-close-modal="deleteModal" aria-label="Cancel delete">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0; color: var(--text-secondary);">
+          Are you sure you want to permanently remove the enquiry from
+          <strong id="deleteClientName"></strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete Enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Atelier Kāya Interior Design Studio</span>
+      <span>Owner Enquiry Console</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/owner.js') }}" defer></script>
+</body>
+</html>

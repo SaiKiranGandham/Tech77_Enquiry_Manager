@@ -2,7 +2,7 @@
 
 A modern, mobile-friendly enquiry manager built for a fictional boutique interior design studio (**Atelier Kāya**). It captures website enquiries safely, validates input on both the client and the server, and gives the studio owner a clean dashboard to search, filter, update statuses, and follow up.
 
-**Candidate:** Gandham K. (Candidate ID `2880287`)  
+**Candidate:** Gandham Sai Kiran(Candidate ID `2880287`)  
 **Role:** Tech Team Intern
 
 ---
